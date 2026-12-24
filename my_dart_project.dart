@@ -14,10 +14,17 @@ print( Divide(100, 0));
 print( Divide(20, 2));
 // Task 3 — Shopping Bill Calculator
 print("Task 3 — Shopping Bill Calculator");
-calculateTotal(subtotal: 300);
+print(calculateTotal(subtotal: 300));
+print(calculateTotal(subtotal: 300, discount: 5, tax: 4));
+print(calculateTotal(subtotal: 150, tax: 15));
 //Task 4: Student Marks Analyzer
 print("Task 4: Student Marks Analyzer");
-analyzeMarks([50, 100, 35, 78, 49, 82, 64]);
+List<double> marks = [50, 100, 35, 78, 49, 82, 64];
+print("Average: ${calculateAverage(marks)}");
+print("Highest: ${getHighestMark(marks)}");
+print("Lowest: ${getLowestMark(marks)}");
+print("Passed (default 50): ${countPassedStudents(marks)}");
+print("Passed (custom 75): ${countPassedStudents(marks, passMark: 75)}");
 //Task 5: Number Processor
 print("Task 5: Number Processor");
 print( processNumbers([1, 2, 3, 4, 5],doubleNumber));
@@ -75,62 +82,56 @@ if (b==0){
 }else{return a/b;}
 }
 ///Task 3 — Shopping Bill Calculator
-void calculateTotal({required double subtotal}){
-  print("your total balance before discount is $subtotal\$");
-if (subtotal>=100){
-  double discountAmount=(subtotal*5)/100;
-  double afterDiscount = subtotal-discountAmount;
-  print("your total balance after discount is $afterDiscount\$");
+double calculateTotal({required double subtotal, double discount = 0, double tax = 0}){
+double discountAmount = subtotal * (discount / 100);
+  double afterDiscount = subtotal - discountAmount;
+  double taxAmount = afterDiscount * (tax / 100);
+  return afterDiscount + taxAmount;
 
-  double tax=(afterDiscount*4)/100;
-  double afterTax = afterDiscount+tax;
-  print("your total balance after discount and tax is $afterTax\$");
-}else{
-  double tax=(subtotal*4)/100;
-  double afterTax = tax+subtotal;
-  print("your total balance after tax is $afterTax\$");
-}
 }
 ///Task 4: Student Marks Analyzer
-void analyzeMarks(List <int> marks){
-if(marks.isNotEmpty){
- print("--- Student Marks Report ---");
- print("total students: ${marks.length}");
- int totalmarks=0;
- double average=0.0;
- int highest=marks.first;
- int lowest=marks.first;
- List <int>passed=[];
- List <int>failed=[];
-  for(int i=0;marks.length>i;i++){
-  totalmarks+=marks[i];
-  if(marks[i]>highest){
-  highest=marks[i];
+double calculateAverage(List<double> marks) {
+  if (marks.isEmpty) return 0.0;
+  double totalMarks = 0;
+  for (int i = 0; i < marks.length; i++) {
+    totalMarks += marks[i];
   }
-  
-  if(marks[i]<lowest){
+  return totalMarks / marks.length;
+}
 
-  lowest=marks[i];
+double getHighestMark(List<double> marks) {
+  if (marks.isEmpty) return 0.0;
+  double highest = marks.first;
+  for (int i = 1; i < marks.length; i++) {
+    if (marks[i] > highest) {
+      highest = marks[i];
+    }
   }
-  if(marks[i]>=50){
-  passed.add(marks[i]);
+  return highest;
+}
+
+double getLowestMark(List<double> marks) {
+  if (marks.isEmpty) return 0.0;
+  double lowest = marks.first;
+  for (int i = 1; i < marks.length; i++) {
+    if (marks[i] < lowest) {
+      lowest = marks[i];
+    }
   }
-  if(marks[i]<50){
-  failed.add(marks[i]);
+  return lowest;
+}
+
+int countPassedStudents(List<double> marks, {double passMark = 50}) {
+  if (marks.isEmpty) return 0;
+  int passedCount = 0;
+  for (int i = 0; i < marks.length; i++) {
+    if (marks[i] >= passMark) {
+      passedCount++;
+    }
   }
+  return passedCount;
 }
-average=totalmarks/marks.length;
- print("Average Mark: ${average}");
- print("Highest Mark: ${highest}");
- print("Lowest Mark: ${lowest}");
- print("Passed Students: ${passed.length}");
- print("Failed Students: ${failed.length}");
-}
- else{
- print("No marks available to analyze.") ;
- }
- ///Task 5: Number Processor
-}
+///Task 5: Number Processor
 List <int> processNumbers(List <int>numbers,int Function(int) operation){
   List <int>doubleList=[];
 for(int i = 0;i<numbers.length;i++){
